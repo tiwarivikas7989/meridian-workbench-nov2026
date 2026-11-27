@@ -19,10 +19,12 @@ def load_settings():
         raw = tomllib.load(f)
 
     batch_date_text = os.environ.get("MERIDIAN_BATCH_DATE", raw["rules"]["batch_date"])
+    ai_mode = os.environ.get("MERIDIAN_AI_MODE", raw["ai"]["mode"])
 
     return {
         "data_dir": PROJECT_ROOT / raw["paths"]["data_dir"],
         "output_dir": PROJECT_ROOT / raw["paths"]["output_dir"],
         "fixtures_dir": PROJECT_ROOT / raw["paths"]["fixtures_dir"],
         "batch_date": date.fromisoformat(batch_date_text),
+        "ai_mode": ai_mode,
     }

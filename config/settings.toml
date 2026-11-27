@@ -7,3 +7,7 @@ fixtures_dir = "fixtures"
 
 [rules]
 batch_date = "2025-03-10"
+
+[ai]
+# "recorded" reads saved responses from fixtures/. Live calls arrive in Class 3.
+mode = "recorded"
