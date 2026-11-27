@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: meridian-workbench
+Version: 0.1.0
+Summary: Meridian Case Intake Workbench: which cases need attention, with evidence.
+Requires-Python: >=3.11
+Requires-Dist: python-dotenv==1.0.1
+Provides-Extra: dev
+Requires-Dist: ruff==0.6.9; extra == "dev"
