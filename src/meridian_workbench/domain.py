@@ -68,3 +68,64 @@ class AttentionDecision:
     needs_attention: bool
     reason: AttentionReason
     days_overdue: int
+
+
+@dataclass(frozen=True)
+class ShipmentInfo:
+    carrier: str
+    shipment_status: str
+    last_scan_date: date
+
+@dataclass(frozen=True)
+class InventoryInfo:
+    sku: str
+    units_on_hand: int
+
+@dataclass(frozen=True)
+class CaseContext:
+    """A case plus everything linked to it. It has parts; it is not a kind of case."""
+
+    case: SupportCase
+    shipment: ShipmentInfo | None = None
+    inventory: InventoryInfo | None = None
+    notes: tuple[SourceEvidence, ...] = ()
+
+
+# ---- Suggestions made by a model: never facts ----
+
+@dataclass(frozen=True)
+class CallMetadata:
+    mode: str  # "recorded", "live" or "recorded_fallback"
+    model: str
+    prompt_version: str
+    input_tokens: int
+    output_tokens: int
+    finish_reason: str
+    fallback_reason: str | None = None
+
+@dataclass(frozen=True)
+class CaseSuggestion:
+    """What a model suggests about one case. It must always name its case and its note."""
+
+    case_id: str
+    source_note_id: str
+    issue_family: IssueFamily | None = None
+    summary: str | None = None
+    evidence_span: str | None = None
+    review_required: bool = True
+    abstained: bool = False
+    abstain_reason: str | None = None
+    warnings: tuple[str, ...] = ()
+    meta: CallMetadata | None = None
+
+    def __post_init__(self) -> None:
+        if not self.case_id or not self.source_note_id:
+            raise ValueError("A suggestion must keep its case_id and source_note_id")
+
+
+
+
+
+
+
+
