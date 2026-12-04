@@ -4,7 +4,10 @@ src/meridian_workbench/__init__.py
 src/meridian_workbench/__main__.py
 src/meridian_workbench/ai_client.py
 src/meridian_workbench/config.py
+src/meridian_workbench/context.py
 src/meridian_workbench/domain.py
+src/meridian_workbench/dummy.py
+src/meridian_workbench/llm_client.py
 src/meridian_workbench/loaders.py
 src/meridian_workbench/pipeline.py
 src/meridian_workbench/results.py
@@ -17,3 +20,6 @@ src/meridian_workbench.egg-info/SOURCES.txt
 src/meridian_workbench.egg-info/dependency_links.txt
 src/meridian_workbench.egg-info/requires.txt
 src/meridian_workbench.egg-info/top_level.txt
+tests/test_domain.py
+tests/test_loading.py
+tests/test_rules.py

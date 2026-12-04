@@ -22,6 +22,7 @@ class Settings:
     batch_date: date
     ai_mode: str
     model: str
+    base_url: str
     prompt_version: str
     max_tokens: int
     timeout_seconds: float
@@ -48,6 +49,7 @@ def load_settings() -> Settings:
         batch_date=date.fromisoformat(batch_date_text),
         ai_mode=ai_mode,
         model=os.environ.get("MERIDIAN_LLM_MODEL", raw["ai"]["model"]),
+        base_url=os.environ.get("MERIDIAN_LLM_BASE_URL", raw["ai"]["base_url"]),
         prompt_version=raw["ai"]["prompt_version"],
         max_tokens=int(raw["ai"]["max_tokens"]),
         timeout_seconds=float(raw["ai"]["timeout_seconds"]),

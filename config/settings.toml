@@ -12,7 +12,9 @@ batch_date = "2025-03-10"
 [ai]
 # "recorded" reads saved responses from fixtures/. "live" makes one bounded model call per note.
 mode = "recorded"
-model = "claude-haiku-5-5"
+# Calls go through OpenRouter. Model ids use OpenRouter's "provider/model" form.
+base_url = "https://openrouter.ai/api/v1"
+model = "nvidia/nemotron-3.5-super-vl:free"
 prompt_version = "v1"
 max_tokens = 300
 timeout_seconds = 20
