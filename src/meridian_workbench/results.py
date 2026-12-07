@@ -41,6 +41,7 @@ def build_result(case: SupportCase, note: SourceEvidence | None, as_of: date) ->
 def suggestion_to_dict(suggestion: CaseSuggestion) -> dict[str, Any]:
     """Plain data for the JSON report. Enums become their text values."""
     data = asdict(suggestion)
+    data["status"] = str(suggestion.status)
     data["issue_family"] = str(suggestion.issue_family) if suggestion.issue_family else None
     data["warnings"] = list(suggestion.warnings)
     return data

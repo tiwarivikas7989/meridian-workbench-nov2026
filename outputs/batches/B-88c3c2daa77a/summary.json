@@ -1,0 +1,84 @@
+{
+  "attempt_id": "0eadd12f-2616-46be-b1d4-cec324915247",
+  "batch_date": "2025-03-13",
+  "batch_id": "B-88c3c2daa77a",
+  "cases_total": 7,
+  "duplicate_policy": "first_wins",
+  "files": [
+    {
+      "accepted": 7,
+      "input_rows": 7,
+      "quarantined": 0,
+      "source": "cases.csv"
+    },
+    {
+      "accepted": 3,
+      "input_rows": 3,
+      "quarantined": 0,
+      "source": "notes.json"
+    },
+    {
+      "accepted": 5,
+      "input_rows": 5,
+      "quarantined": 0,
+      "source": "shipments.csv"
+    },
+    {
+      "accepted": 7,
+      "input_rows": 7,
+      "quarantined": 0,
+      "source": "inventory.csv"
+    }
+  ],
+  "flagged": [
+    {
+      "case_id": "C-1002",
+      "days_overdue": 6,
+      "reason": "OVERDUE_NOT_CLOSED",
+      "suggestion": {
+        "issue_family": "ADDRESS_CONFIRMATION",
+        "mode": "recorded",
+        "reason": null,
+        "review_required": false,
+        "status": "OK"
+      }
+    },
+    {
+      "case_id": "C-1003",
+      "days_overdue": 1,
+      "reason": "OVERDUE_NOT_CLOSED",
+      "suggestion": null
+    },
+    {
+      "case_id": "C-1004",
+      "days_overdue": 5,
+      "reason": "OVERDUE_NOT_CLOSED",
+      "suggestion": null
+    },
+    {
+      "case_id": "C-1005",
+      "days_overdue": 7,
+      "reason": "OVERDUE_NOT_CLOSED",
+      "suggestion": {
+        "issue_family": null,
+        "mode": "recorded",
+        "reason": "The note refers to an earlier message and says nothing about the issue.",
+        "review_required": true,
+        "status": "ABSTAINED"
+      }
+    },
+    {
+      "case_id": "C-1006",
+      "days_overdue": 5,
+      "reason": "OVERDUE_NOT_CLOSED",
+      "suggestion": {
+        "issue_family": "FAILED_DELIVERY_ATTEMPT",
+        "mode": "recorded",
+        "reason": null,
+        "review_required": true,
+        "status": "OK"
+      }
+    }
+  ],
+  "rejected": []
+}
