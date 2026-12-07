@@ -24,6 +24,12 @@ class IssueFamily(StrEnum):
     DAMAGED_IN_TRANSIT = "DAMAGED_IN_TRANSIT"
 
 
+class RejectCategory(StrEnum):
+    MALFORMED = "MALFORMED"  # a row or note we cannot read
+    RULE_FAILURE = "RULE_FAILURE"  # readable, but it breaks a business rule
+    DUPLICATE = "DUPLICATE"  # a repeat of a key we already kept
+    MISSING_SOURCE = "MISSING_SOURCE"
+
 # ---- Facts and evidence: read from files, never changed ----
 
 
@@ -52,6 +58,7 @@ class RejectedRecord:
     row_number: int
     raw: str
     reason: str
+    category: RejectCategory
 
 
 @dataclass
@@ -124,8 +131,17 @@ class CaseSuggestion:
 
 
 
+@dataclass
+class Ledger:
+    """The books for one source file. Every row read is either accepted or quarantined."""
+    source: str
+    input_rows: int = 0
+    accepted: int = 0
+    rejected: list[RejectedRecord] = field(default_factory=list)
 
-
+ 
+    def reject(self, row_number: int, category: RejectCategory, raw: str, reason: str) -> None:
+        self.rejected.append(RejectedRecord(self.source, row_number, category, raw, reason))
 
 
 
