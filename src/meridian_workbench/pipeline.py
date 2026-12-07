@@ -11,17 +11,19 @@ from meridian_workbench.results import build_result, suggestion_to_dict
  
  
 def run(settings: Settings) -> list[dict[str, Any]]:
-    batch = load_cases(settings.data_dir / "cases.csv")
-    notes = load_notes(settings.data_dir / "notes.json")
-    contexts = build_contexts(
-        batch.cases,
-        notes,
-        load_shipments(settings.data_dir / "shipments.csv"),
-        load_inventory(settings.data_dir / "inventory.csv"),
-    )
+    case_rows, case_ledger = load_cases(settings.data_dir / "cases.csv")
+    notes, notes_ledger = load_notes(settings.data_dir / "notes.json")
+    shipments, shipments_ledger = load_shipments(settings.data_dir / "shipments.csv")
+    inventory, inventory_ledger = load_inventory(settings.data_dir / "inventory.csv")
+    cases = [case for _, case in case_rows]
+    contexts = build_contexts(cases, notes, shipments, inventory)
  
-    for rejected in batch.rejected:
-        print(f"REJECTED row {rejected.row_number} of {rejected.source}: {rejected.reason}")
+    for ledger in (case_ledger, notes_ledger, shipments_ledger, inventory_ledger):
+        for rejected in ledger.rejected:
+            print(
+                f"REJECTED row {rejected.row_number} of {rejected.source} "
+                f"[{rejected.category}]: {rejected.reason}"
+            )
  
     results = []
     for context in contexts:
@@ -32,7 +34,7 @@ def run(settings: Settings) -> list[dict[str, Any]]:
             result["suggestion"] = suggestion_to_dict(suggestion)
         results.append(result)
  
-    #assert len(results) == len(batch.cases)
+    #assert len(results) == len(cases)
     #assert len({r["case_id"] for r in results}) == len(results)
     return results
  

@@ -141,7 +141,11 @@ class Ledger:
 
  
     def reject(self, row_number: int, category: RejectCategory, raw: str, reason: str) -> None:
-        self.rejected.append(RejectedRecord(self.source, row_number, category, raw, reason))
+        self.rejected.append(
+            RejectedRecord(
+                source=self.source, row_number=row_number, raw=raw, reason=reason, category=category
+            )
+        )
 
 
 
