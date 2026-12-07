@@ -14,6 +14,7 @@ from meridian_workbench.domain import (
 )
 from meridian_workbench.errors import MalformedRecord, UnreadableSource
 from meridian_workbench.parsing import (
+    parse_amount,
     parse_date,
     parse_status,
     parse_units,
@@ -120,6 +121,7 @@ def load_inventory(path: Path) -> tuple[dict[str, InventoryInfo], Ledger]:
             inventory[order_id] = InventoryInfo(
                 sku=require_text(row.get("sku"), "sku"),
                 units_on_hand=parse_units(row.get("units_on_hand")),
+                unit_value=parse_amount(row.get("unit_value")),
             )
         except MalformedRecord as problem:
             ledger.reject(row_number, RejectCategory.MALFORMED, str(dict(row)), str(problem))

@@ -8,6 +8,8 @@ from pathlib import Path
  
 from dotenv import load_dotenv
  
+from meridian_workbench.reconcile import DUPLICATE_POLICIES
+ 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SETTINGS_FILE = PROJECT_ROOT / "config" / "settings.toml"
 AI_MODES = ("recorded", "live")
@@ -26,8 +28,22 @@ class Settings:
     prompt_version: str
     max_tokens: int
     timeout_seconds: float
+    duplicate_policy: str
+    max_quarantine_share: float
+    retry_max_attempts: int
+    retry_base_seconds: float
+    retry_cap_seconds: float
     # repr=False keeps the key out of print(settings) and out of error messages
     api_key: str | None = field(default=None, repr=False)
+ 
+    @property
+    def cache_path(self) -> Path:
+        return self.output_dir / "suggestion_cache.json"
+ 
+ 
+def _path_from(override: str | None, configured: str) -> Path:
+    """MERIDIAN_DATA_DIR, when set, points the run at another folder of the same four files."""
+    return Path(override) if override else PROJECT_ROOT / configured
  
  
 def load_settings() -> Settings:
@@ -40,9 +56,12 @@ def load_settings() -> Settings:
     ai_mode = os.environ.get("MERIDIAN_AI_MODE", raw["ai"]["mode"])
     if ai_mode not in AI_MODES:
         raise ValueError(f"MERIDIAN_AI_MODE must be one of {AI_MODES}, not '{ai_mode}'")
+    duplicate_policy = raw["intake"]["duplicate_policy"]
+    if duplicate_policy not in DUPLICATE_POLICIES:
+        raise ValueError(f"[intake] duplicate_policy must be one of {DUPLICATE_POLICIES}")
  
     return Settings(
-        data_dir=PROJECT_ROOT / raw["paths"]["data_dir"],
+        data_dir=_path_from(os.environ.get("MERIDIAN_DATA_DIR"), raw["paths"]["data_dir"]),
         output_dir=PROJECT_ROOT / raw["paths"]["output_dir"],
         fixtures_dir=PROJECT_ROOT / raw["paths"]["fixtures_dir"],
         golden_dir=PROJECT_ROOT / raw["paths"]["golden_dir"],
@@ -53,5 +72,10 @@ def load_settings() -> Settings:
         prompt_version=raw["ai"]["prompt_version"],
         max_tokens=int(raw["ai"]["max_tokens"]),
         timeout_seconds=float(raw["ai"]["timeout_seconds"]),
+        duplicate_policy=duplicate_policy,
+        max_quarantine_share=float(raw["intake"]["max_quarantine_share"]),
+        retry_max_attempts=int(raw["retry"]["max_attempts"]),
+        retry_base_seconds=float(raw["retry"]["base_seconds"]),
+        retry_cap_seconds=float(raw["retry"]["cap_seconds"]),
         api_key=os.environ.get("MERIDIAN_LLM_API_KEY") or None,
     )

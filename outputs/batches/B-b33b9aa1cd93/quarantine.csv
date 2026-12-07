@@ -1,0 +1,8 @@
+source,row_number,category,reason,raw
+inventory.csv,2,MALFORMED,unit_value is empty,"{'order_id': 'O-5001', 'sku': 'SKU-101', 'units_on_hand': '14'}"
+inventory.csv,3,MALFORMED,unit_value is empty,"{'order_id': 'O-5002', 'sku': 'SKU-102', 'units_on_hand': '3'}"
+inventory.csv,4,MALFORMED,unit_value is empty,"{'order_id': 'O-5003', 'sku': 'SKU-103', 'units_on_hand': '8'}"
+inventory.csv,5,MALFORMED,unit_value is empty,"{'order_id': 'O-5004', 'sku': 'SKU-204', 'units_on_hand': '0'}"
+inventory.csv,6,MALFORMED,unit_value is empty,"{'order_id': 'O-5005', 'sku': 'SKU-105', 'units_on_hand': '22'}"
+inventory.csv,7,MALFORMED,unit_value is empty,"{'order_id': 'O-5006', 'sku': 'SKU-106', 'units_on_hand': '5'}"
+inventory.csv,8,MALFORMED,unit_value is empty,"{'order_id': 'O-5007', 'sku': 'SKU-107', 'units_on_hand': '9'}"

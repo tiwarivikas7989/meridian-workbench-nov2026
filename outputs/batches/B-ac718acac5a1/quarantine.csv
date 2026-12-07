@@ -1,0 +1,2 @@
+source,row_number,category,reason,raw
+cases.csv,8,MALFORMED,promised_date '2025-13-05' is not a real calendar date,"{'case_id': 'C-1007', 'order_id': 'O-5007', 'order_status': 'CANCELLED', 'promised_date': '2025-13-05'}"
